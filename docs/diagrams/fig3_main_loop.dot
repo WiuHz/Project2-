@@ -1,0 +1,30 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.4, ranksep=0.35, pad=0.3, label="Hình 3. Lưu đồ thuật toán quét thích ứng", labelloc=b, fontsize=16];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+  start [label="Bắt đầu", shape=oval, fillcolor="#c8e6c9"];
+  cal   [label="Hiệu chỉnh soft-404\n(1 probe tới path ngẫu nhiên)"];
+  seed  [label="Đưa seed vào hàng đợi\n( / , /robots.txt )"];
+  stop  [label="Hàng đợi rỗng hoặc\nđạt giới hạn request/thời gian?", shape=diamond, fillcolor="#fff9c4"];
+  pop   [label="Lấy probe có điểm cao nhất"];
+  send  [label="Gửi request (HTTP Client)\n+ ghi log, tăng bộ đếm"];
+  rate  [label="429/503/timeout?", shape=diamond, fillcolor="#fff9c4"];
+  back  [label="Giảm tốc (AIMD),\nđưa probe lại hàng đợi"];
+  s404  [label="Là soft-404 / 404?", shape=diamond, fillcolor="#fff9c4"];
+  drop  [label="Đánh dấu SOFT_404,\nkhông ghi nhận endpoint"];
+  conf  [label="Ghi nhận endpoint vào\nKnowledge Base"];
+  ana   [label="Phân tích response\n(header, HTML, JS, JSON, text)"];
+  gen   [label="Sinh ứng viên probe\n(link, form, {id}, đoán theo ngữ cảnh)"];
+  loop  [label="Với mỗi ứng viên:\nchuẩn hoá → trong scope? → chưa trùng?"];
+  push  [label="Chấm điểm ưu tiên\n→ push vào hàng đợi"];
+  end   [label="Xuất kết quả\n(endpoint, log, thống kê)", shape=oval, fillcolor="#ffcdd2"];
+  start -> cal -> seed -> stop;
+  stop -> end [label=" Có"];
+  stop -> pop [label=" Không"];
+  pop -> send -> rate;
+  rate -> back [label=" Có"]; back -> stop;
+  rate -> s404 [label=" Không"];
+  s404 -> drop [label=" Có"]; drop -> stop;
+  s404 -> conf [label=" Không"];
+  conf -> ana -> gen -> loop -> push -> stop;
+}

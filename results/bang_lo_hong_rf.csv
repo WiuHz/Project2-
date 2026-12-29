@@ -1,0 +1,7 @@
+﻿STT,Muc,Risk,Tin cay,Loai lo hong,CWE,Method,Path,Tham so,Payload,Bang chung
+1,High,0.944,0.88,Path traversal,CWE-22,GET,http://127.0.0.1:5055/download?file=huong_dan.txt,file,../app.py,Random Forest phân lớp 'lfi' với xác suất 0.88 (ngưỡng 0.50)
+2,High,0.536,0.87,Cross-site scripting,CWE-79,GET,http://127.0.0.1:5055/greet?name=Minh,name,<img src=x onerror=alert(1)>,Random Forest phân lớp 'xss' với xác suất 0.87 (ngưỡng 0.50)
+3,High,1.0,0.79,SQL injection,CWE-89,GET,http://127.0.0.1:5055/search,q,',Random Forest phân lớp 'sqli' với xác suất 0.79 (ngưỡng 0.50)
+4,Medium,0.0,0.65,Server-side template injection,CWE-1336,GET,http://127.0.0.1:5055/greet?name=Minh,name,{{7*8}},Random Forest phân lớp 'ssti' với xác suất 0.65 (ngưỡng 0.50)
+5,Medium,0.417,0.85,Cross-site scripting,CWE-79,GET,http://127.0.0.1:5055/promo,code,<script>alert(1)</script>,Random Forest phân lớp 'xss' với xác suất 0.85 (ngưỡng 0.50)
+6,Medium,0.032,0.62,OS command injection,CWE-78,GET,http://127.0.0.1:5055/tools/ping,host,127.0.0.1 & echo VULN_MARKER,Random Forest phân lớp 'cmdi' với xác suất 0.62 (ngưỡng 0.50)

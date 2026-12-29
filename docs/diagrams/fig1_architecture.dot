@@ -1,0 +1,48 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.45, ranksep=0.5, pad=0.3, newrank=true, label="Hình 1. Kiến trúc tổng quan của công cụ AdaptiveScan", labelloc=b, fontsize=16];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=12, margin="0.18,0.08"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#444444"];
+
+  subgraph cluster_in { label="① Tầng cấu hình"; style="rounded,filled"; fillcolor="#eef2f7"; fontsize=13;
+    cfg  [label="Config & Scope Manager\n(base_url, scope, giới hạn)"];
+    seed [label="Seed\n( / , /robots.txt )"];
+  }
+  subgraph cluster_core { label="② Tầng điều phối – Scan Controller (AdaptiveScanner)"; style="rounded,filled"; fillcolor="#fff4e5"; fontsize=13;
+    queue [label="State Queue\n(Priority Frontier)", fillcolor="#ffe0b2"];
+    prio  [label="Priority Scorer"];
+    dedup [label="Deduplicator\n(normalizer + pattern key)"];
+  }
+  subgraph cluster_io { label="③ Tầng giao tiếp HTTP"; style="rounded,filled"; fillcolor="#e8f5e9"; fontsize=13;
+    http  [label="HTTP Client\n(httpx async · rate controller · bộ đếm)"];
+    calib [label="Soft-404 Calibrator"];
+  }
+  target [label="Ứng dụng web mục tiêu\n(MiniShop – Flask :5000)", shape=box3d, fillcolor="#ffcdd2"];
+  subgraph cluster_an { label="④ Tầng phân tích phản hồi"; style="rounded,filled"; fillcolor="#e3f2fd"; fontsize=13;
+    disp [label="Response Dispatcher\n(status · header · Content-Type)"];
+    html [label="HTML Parser"]; js [label="JS Parser"]; json [label="JSON Parser"]; txt [label="Text Parser"];
+  }
+  subgraph cluster_gen { label="⑤ Tầng sinh probe"; style="rounded,filled"; fillcolor="#f3e5f5"; fontsize=13;
+    gen  [label="Probe Generator\n(link resolver · form filler ·\nID interpolator · context guesser)"];
+  }
+  subgraph cluster_st { label="⑥ Tầng lưu trữ"; style="rounded,filled"; fillcolor="#eceff1"; fontsize=13;
+    kb  [label="Knowledge Base", shape=cylinder];
+    log [label="Request Logger\n(*.jsonl)", shape=cylinder];
+  }
+  {rank=same; http; calib; target}
+  {rank=same; html; js; json; txt}
+  {rank=same; gen; kb; log}
+
+  cfg -> queue [style=dashed, label=" giới hạn"]; seed -> queue;
+  queue -> http [label=" pop() → probe", penwidth=2];
+  http -> target [dir=both, label=" HTTP"];
+  calib -> http [style=dashed, label=" probe\n hiệu chỉnh"];
+  http -> disp [label=" response", penwidth=2];
+  disp -> html; disp -> js; disp -> json; disp -> txt;
+  html -> gen; js -> gen; json -> gen; txt -> gen;
+  gen -> dedup [label=" ứng viên", penwidth=2];
+  dedup -> prio [label=" probe mới", penwidth=2];
+  prio -> queue [label=" push(score)", penwidth=2];
+  disp -> kb [style=dashed, label=" endpoint"];
+  kb -> gen [style=dashed, label=" id, từ vựng", constraint=false];
+  http -> log [style=dashed];
+}

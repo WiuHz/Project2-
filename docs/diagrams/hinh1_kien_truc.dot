@@ -1,0 +1,15 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=LR, nodesep=0.5, ranksep=0.7, pad=0.3, label="Hình 1. Kiến trúc công cụ quét thích ứng", labelloc=b, fontsize=15];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=12, margin="0.2,0.1"];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#444444", penwidth=1.6];
+  queue  [label="Hàng đợi URL\n(lọc trùng + ưu tiên)", fillcolor="#ffe0b2"];
+  fetch  [label="Bộ gửi request\n(Fetcher)", fillcolor="#c8e6c9"];
+  target [label="Web mục tiêu\n(MiniShop)", shape=box3d, fillcolor="#ffcdd2"];
+  parse  [label="Bộ phân tích response\n(Parser)\nlink · form · comment · JS · JSON", fillcolor="#bbdefb"];
+  result [label="Kết quả\n(endpoint, số request)", shape=note, fillcolor="#eceff1"];
+  queue -> fetch [label=" URL tiếp theo"];
+  fetch -> target [dir=both, label=" HTTP"];
+  fetch -> parse [label=" response"];
+  parse -> queue [label=" URL / form mới"];
+  parse -> result [style=dashed];
+}

@@ -1,0 +1,9 @@
+HƯỚNG DẪN SỬ DỤNG MINISHOP
+============================
+
+1. Duyệt sản phẩm tại /products
+2. Thêm vào giỏ hàng, sau đó xem tại /cart
+3. Đơn hàng đã đặt xem tại /orders
+4. Mọi thắc mắc gửi về hotro@minishop.local
+
+Tài liệu này là tệp mẫu cho endpoint /download?file=huong_dan.txt

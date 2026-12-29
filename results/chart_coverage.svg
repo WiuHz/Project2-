@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="24" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#111827">Coverage theo số request (càng lên nhanh, càng ít request)</text>
+<line x1="64" y1="348.0" x2="736" y2="348.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="352.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">0</text>
+<line x1="64" y1="289.6" x2="736" y2="289.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="293.6" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">6</text>
+<line x1="64" y1="231.2" x2="736" y2="231.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="235.2" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">11</text>
+<line x1="64" y1="172.8" x2="736" y2="172.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="176.8" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">17</text>
+<line x1="64" y1="114.4" x2="736" y2="114.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="118.4" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">22</text>
+<line x1="64" y1="56.0" x2="736" y2="56.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="60.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">28</text>
+<line x1="64.0" y1="56" x2="64.0" y2="348" stroke="#f3f4f6" stroke-width="1"/>
+<text x="64.0" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">0</text>
+<line x1="198.4" y1="56" x2="198.4" y2="348" stroke="#f3f4f6" stroke-width="1"/>
+<text x="198.4" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">81</text>
+<line x1="332.8" y1="56" x2="332.8" y2="348" stroke="#f3f4f6" stroke-width="1"/>
+<text x="332.8" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">162</text>
+<line x1="467.2" y1="56" x2="467.2" y2="348" stroke="#f3f4f6" stroke-width="1"/>
+<text x="467.2" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">242</text>
+<line x1="601.6" y1="56" x2="601.6" y2="348" stroke="#f3f4f6" stroke-width="1"/>
+<text x="601.6" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">323</text>
+<line x1="736.0" y1="56" x2="736.0" y2="348" stroke="#f3f4f6" stroke-width="1"/>
+<text x="736.0" y="368" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#6b7280">404</text>
+<line x1="64" y1="56" x2="64" y2="348" stroke="#9ca3af" stroke-width="1"/>
+<line x1="64" y1="348" x2="736" y2="348" stroke="#9ca3af" stroke-width="1"/>
+<text x="400" y="398" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#374151">Số request</text>
+<text x="18" y="202" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#374151" transform="rotate(-90 18 202)" text-anchor="middle">Endpoint khớp ground truth</text>
+<polyline points="223.7,181.1 223.7,181.1" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="223.7" cy="181.1" r="3.5" fill="#2563eb"/>
+<circle cx="223.7" cy="181.1" r="3.5" fill="#2563eb"/>
+<rect x="64" y="390" width="12" height="12" fill="#2563eb" rx="2"/>
+<text x="82" y="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#374151">baseline</text>
+<polyline points="396.7,160.3 669.5,56.0" fill="none" stroke="#ea580c" stroke-width="2"/>
+<circle cx="396.7" cy="160.3" r="3.5" fill="#ea580c"/>
+<circle cx="669.5" cy="56.0" r="3.5" fill="#ea580c"/>
+<rect x="254" y="390" width="12" height="12" fill="#ea580c" rx="2"/>
+<text x="272" y="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#374151">adaptive</text>
+<polyline points="361.7,56.0 361.7,56.0" fill="none" stroke="#16a34a" stroke-width="2"/>
+<circle cx="361.7" cy="56.0" r="3.5" fill="#16a34a"/>
+<circle cx="361.7" cy="56.0" r="3.5" fill="#16a34a"/>
+<rect x="444" y="390" width="12" height="12" fill="#16a34a" rx="2"/>
+<text x="462" y="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#374151">ml-rf</text>
+</svg>

@@ -1,0 +1,20 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=LR, pad=0.3, nodesep=0.35, label="Hình 6. Thiết kế khối thực nghiệm (harness)", labelloc=b, fontsize=16];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+  run  [label="run_experiment.py\n(khởi động target,\nchạy mỗi mode × N lần)", fillcolor="#ffe0b2"];
+  subgraph cluster_m { label="scanner/modes"; style="rounded,filled"; fillcolor="#f5f5f5";
+    b1 [label="B1. Bruteforce\n(wordlist cố định)"];
+    b2 [label="B2. Naive crawler\n(chỉ a[href])"];
+    ad [label="A. Adaptive\n(vòng lặp phản hồi)", fillcolor="#c8e6c9"];
+  }
+  logs [label="results/runs/\n<mode>_<run>.jsonl", shape=cylinder, fillcolor="#eceff1"];
+  gt   [label="target/\nground_truth.json", shape=cylinder, fillcolor="#eceff1"];
+  ev   [label="evaluate.py\n(TP, FP, coverage,\nR@100%, bẫy T1–T6)"];
+  sum  [label="results/summary.csv", shape=note];
+  pl   [label="plot.py"];
+  ch   [label="results/charts/*.png\n(cột, đường coverage–request)", shape=note];
+  run -> b1; run -> b2; run -> ad;
+  b1 -> logs; b2 -> logs; ad -> logs;
+  logs -> ev; gt -> ev; ev -> sum -> pl -> ch;
+}

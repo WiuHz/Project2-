@@ -1,0 +1,312 @@
+{
+  "dataset": {
+    "samples": 432,
+    "features": [
+      "status_code",
+      "status_changed",
+      "payload_length",
+      "payload_entropy",
+      "payload_special_ratio",
+      "payload_sql_keywords",
+      "payload_js_keywords",
+      "payload_shell_chars",
+      "payload_traversal",
+      "response_length",
+      "response_length_delta",
+      "response_entropy",
+      "response_similarity",
+      "response_time_ms",
+      "response_time_ratio",
+      "error_signature",
+      "reflection_raw",
+      "reflection_escaped",
+      "script_keyword_in_response",
+      "redirect_external"
+    ],
+    "class_counts": {
+      "benign": 378,
+      "sqli": 14,
+      "xss": 24,
+      "cmdi": 3,
+      "lfi": 5,
+      "open_redirect": 3,
+      "ssti": 5
+    }
+  },
+  "split": {
+    "train": 344,
+    "test": 88
+  },
+  "holdout": {
+    "RandomForest": {
+      "accuracy": 0.9545454545454546,
+      "macro_precision": 0.7071428571428572,
+      "macro_recall": 0.619047619047619,
+      "macro_f1": 0.6391941391941393,
+      "binary_precision": 1.0,
+      "binary_recall": 0.6666666666666666,
+      "binary_f1": 0.8,
+      "specificity": 1.0,
+      "per_class": {
+        "benign": {
+          "precision": 0.95,
+          "recall": 1.0,
+          "f1": 0.9743589743589743,
+          "support": 76
+        },
+        "sqli": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "cmdi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "lfi": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "open_redirect": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "ssti": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        }
+      },
+      "roc_auc": 0.8755482456140351,
+      "seconds": 0.4677536000000373
+    },
+    "DecisionTree": {
+      "accuracy": 0.9659090909090909,
+      "macro_precision": 0.7820037105751391,
+      "macro_recall": 0.8076441102756892,
+      "macro_f1": 0.7781512605042017,
+      "binary_precision": 0.9090909090909091,
+      "binary_recall": 0.8333333333333334,
+      "binary_f1": 0.8695652173913043,
+      "specificity": 0.9868421052631579,
+      "per_class": {
+        "benign": {
+          "precision": 0.974025974025974,
+          "recall": 0.9868421052631579,
+          "f1": 0.9803921568627451,
+          "support": 76
+        },
+        "sqli": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 3
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "cmdi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "lfi": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "open_redirect": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 1
+        },
+        "ssti": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        }
+      },
+      "roc_auc": 0.9100877192982456,
+      "seconds": 0.03833299999996598
+    },
+    "NaiveBayes": {
+      "accuracy": 0.7386363636363636,
+      "macro_precision": 0.6294836116264688,
+      "macro_recall": 0.7700501253132833,
+      "macro_f1": 0.6419047619047619,
+      "binary_precision": 0.34375,
+      "binary_recall": 0.9166666666666666,
+      "binary_f1": 0.5,
+      "specificity": 0.7236842105263158,
+      "per_class": {
+        "benign": {
+          "precision": 0.9821428571428571,
+          "recall": 0.7236842105263158,
+          "f1": 0.8333333333333334,
+          "support": 76
+        },
+        "sqli": {
+          "precision": 0.09090909090909091,
+          "recall": 0.6666666666666666,
+          "f1": 0.16,
+          "support": 3
+        },
+        "xss": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "cmdi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "lfi": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "open_redirect": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "ssti": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 1
+        }
+      },
+      "roc_auc": 0.9205043859649122,
+      "seconds": 0.010411500000031992
+    }
+  },
+  "cv5": {
+    "RandomForest": {
+      "accuracy": {
+        "mean": 0.9519753881837509,
+        "std": 0.024952981618519398
+      },
+      "macro_precision": {
+        "mean": 0.6497530252619195,
+        "std": 0.07254268065547043
+      },
+      "macro_recall": {
+        "mean": 0.5628571428571428,
+        "std": 0.06817344825970773
+      },
+      "macro_f1": {
+        "mean": 0.58744971378624,
+        "std": 0.06695357294158057
+      },
+      "binary_f1": {
+        "mean": 0.7644444444444444,
+        "std": 0.12057475525556034
+      },
+      "roc_auc": {
+        "mean": 0.9815938596491229,
+        "std": 0.02104148381753194
+      }
+    },
+    "DecisionTree": {
+      "accuracy": {
+        "mean": 0.9494053218220475,
+        "std": 0.016490589632591268
+      },
+      "macro_precision": {
+        "mean": 0.6384418950273814,
+        "std": 0.045906522936976384
+      },
+      "macro_recall": {
+        "mean": 0.6556441102756893,
+        "std": 0.07934527152018798
+      },
+      "macro_f1": {
+        "mean": 0.6334897349367395,
+        "std": 0.04380760688356874
+      },
+      "binary_f1": {
+        "mean": 0.8039110889110889,
+        "std": 0.0633895056213939
+      },
+      "roc_auc": {
+        "mean": 0.8822543859649123,
+        "std": 0.05328995812356514
+      }
+    },
+    "NaiveBayes": {
+      "accuracy": {
+        "mean": 0.5754336060820824,
+        "std": 0.13015950993201533
+      },
+      "macro_precision": {
+        "mean": 0.5823006495243315,
+        "std": 0.13161550048320717
+      },
+      "macro_recall": {
+        "mean": 0.6890827067669173,
+        "std": 0.07618070871305108
+      },
+      "macro_f1": {
+        "mean": 0.5622350561730816,
+        "std": 0.11259115978754954
+      },
+      "binary_f1": {
+        "mean": 0.3662611413995484,
+        "std": 0.08554898516424209
+      },
+      "roc_auc": {
+        "mean": 0.8992956140350877,
+        "std": 0.045365054589418176
+      }
+    }
+  },
+  "feature_importance": {
+    "status_code": 0.00843,
+    "status_changed": 0.025182,
+    "payload_length": 0.067827,
+    "payload_entropy": 0.05218,
+    "payload_special_ratio": 0.059903,
+    "payload_sql_keywords": 0.015875,
+    "payload_js_keywords": 0.017595,
+    "payload_shell_chars": 0.009765,
+    "payload_traversal": 0.010281,
+    "response_length": 0.094347,
+    "response_length_delta": 0.080176,
+    "response_entropy": 0.12997,
+    "response_similarity": 0.147016,
+    "response_time_ms": 0.088267,
+    "response_time_ratio": 0.097913,
+    "error_signature": 0.004189,
+    "reflection_raw": 0.034491,
+    "reflection_escaped": 0.008366,
+    "script_keyword_in_response": 0.033666,
+    "redirect_external": 0.014561
+  }
+}

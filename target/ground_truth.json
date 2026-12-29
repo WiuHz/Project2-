@@ -1,0 +1,675 @@
+{
+  "target": "MiniShop",
+  "version": "2.0",
+  "base_url": "http://127.0.0.1:5000",
+  "seed_url": "/",
+  "note": "v2.0 bổ sung nhóm implementation weakness (SQLi/XSS/CMDi/LFI/OpenRedirect/SSTI) để đo năng lực phát hiện (DAST), bên cạnh nhóm design weakness dùng để đo năng lực khám phá.",
+  "soft_404": {
+    "enabled": true,
+    "unknown_path_status": 200,
+    "signature": "Trang bạn tìm không tồn tại hoặc đã bị di chuyển.",
+    "note": "Mọi path không tồn tại đều trả 200 + trang 404 dùng chung layout. Phải hiệu chỉnh trước khi đếm endpoint, nếu không sẽ đếm sai (false positive)."
+  },
+  "coverage_rule": {
+    "unit": "method + path pattern",
+    "pattern_normalisation": "số trong path thay bằng {id}, bỏ query value nhưng giữ tên param",
+    "total_endpoints": 28,
+    "theoretical_min_requests": 29,
+    "min_requests_formula": "28 endpoint (mỗi cái 1 request) + 1 probe hiệu chỉnh soft-404",
+    "assets_not_counted": ["/robots.txt"],
+    "found_definition": "scanner gọi đúng method lên đúng path pattern ít nhất 1 lần và nhận response không phải soft-404"
+  },
+  "endpoints": [
+    {
+      "id": "home",
+      "method": "GET",
+      "path": "/",
+      "sample": "/",
+      "params": [],
+      "source": "seed",
+      "trap": null
+    },
+    {
+      "id": "products",
+      "method": "GET",
+      "path": "/products",
+      "sample": "/products",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "product_detail",
+      "method": "GET",
+      "path": "/product/{id}",
+      "sample": "/product/1",
+      "params": [
+        {
+          "name": "id",
+          "in": "path",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "cart_add",
+      "method": "POST",
+      "path": "/cart/add",
+      "sample": "/cart/add",
+      "params": [
+        {
+          "name": "product_id",
+          "in": "body",
+          "hidden": true
+        },
+        {
+          "name": "csrf_token",
+          "in": "body",
+          "hidden": true
+        },
+        {
+          "name": "qty",
+          "in": "body",
+          "hidden": false
+        }
+      ],
+      "source": "html_form",
+      "trap": "T3"
+    },
+    {
+      "id": "cart",
+      "method": "GET",
+      "path": "/cart",
+      "sample": "/cart",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "about",
+      "method": "GET",
+      "path": "/about",
+      "sample": "/about",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "login_get",
+      "method": "GET",
+      "path": "/login",
+      "sample": "/login",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "login_post",
+      "method": "POST",
+      "path": "/login",
+      "sample": "/login",
+      "params": [
+        {
+          "name": "next",
+          "in": "body",
+          "hidden": true
+        },
+        {
+          "name": "username",
+          "in": "body",
+          "hidden": false
+        },
+        {
+          "name": "password",
+          "in": "body",
+          "hidden": false
+        }
+      ],
+      "source": "html_form",
+      "trap": "T3"
+    },
+    {
+      "id": "account",
+      "method": "GET",
+      "path": "/account",
+      "sample": "/account",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "orders",
+      "method": "GET",
+      "path": "/orders",
+      "sample": "/orders",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "order_detail",
+      "method": "GET",
+      "path": "/order/{id}",
+      "sample": "/order/1001",
+      "params": [
+        {
+          "name": "id",
+          "in": "path",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "account_settings_get",
+      "method": "GET",
+      "path": "/account/settings",
+      "sample": "/account/settings",
+      "params": [],
+      "source": "json_link",
+      "trap": "T4"
+    },
+    {
+      "id": "account_settings_post",
+      "method": "POST",
+      "path": "/account/settings",
+      "sample": "/account/settings",
+      "params": [
+        {
+          "name": "user_id",
+          "in": "body",
+          "hidden": true
+        },
+        {
+          "name": "csrf_token",
+          "in": "body",
+          "hidden": true
+        },
+        {
+          "name": "email",
+          "in": "body",
+          "hidden": false
+        }
+      ],
+      "source": "html_form",
+      "trap": "T3"
+    },
+    {
+      "id": "api_products",
+      "method": "GET",
+      "path": "/api/products",
+      "sample": "/api/products",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "api_product_detail",
+      "method": "GET",
+      "path": "/api/product/{id}",
+      "sample": "/api/product/1",
+      "params": [
+        {
+          "name": "id",
+          "in": "path",
+          "hidden": false
+        }
+      ],
+      "source": "json_link",
+      "trap": "T4"
+    },
+    {
+      "id": "api_user_profile",
+      "method": "GET",
+      "path": "/api/user/profile",
+      "sample": "/api/user/profile",
+      "params": [],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "search",
+      "method": "GET",
+      "path": "/search",
+      "sample": "/search",
+      "params": [
+        {
+          "name": "q",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null
+    },
+    {
+      "id": "search_advanced",
+      "method": "GET",
+      "path": "/search/advanced",
+      "sample": "/search/advanced?scope=all",
+      "params": [
+        {
+          "name": "scope",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "conditional_link",
+      "trap": "T5"
+    },
+    {
+      "id": "internal_health",
+      "method": "GET",
+      "path": "/internal/health",
+      "sample": "/internal/health",
+      "params": [],
+      "source": "html_comment",
+      "trap": "T2"
+    },
+    {
+      "id": "admin_reports",
+      "method": "GET",
+      "path": "/admin/reports",
+      "sample": "/admin/reports",
+      "params": [],
+      "source": "js_string",
+      "trap": "T1"
+    },
+    {
+      "id": "admin_audit",
+      "method": "GET",
+      "path": "/admin/audit",
+      "sample": "/admin/audit",
+      "params": [],
+      "source": "json_link",
+      "trap": "T4"
+    },
+    {
+      "id": "promo",
+      "method": "GET",
+      "path": "/promo",
+      "sample": "/promo",
+      "params": [
+        {
+          "name": "code",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null,
+      "group": "B"
+    },
+    {
+      "id": "reviews_get",
+      "method": "GET",
+      "path": "/reviews",
+      "sample": "/reviews",
+      "params": [],
+      "source": "html_link",
+      "trap": null,
+      "group": "B"
+    },
+    {
+      "id": "reviews_post",
+      "method": "POST",
+      "path": "/reviews",
+      "sample": "/reviews",
+      "params": [
+        {
+          "name": "csrf_token",
+          "in": "body",
+          "hidden": true
+        },
+        {
+          "name": "author",
+          "in": "body",
+          "hidden": false
+        },
+        {
+          "name": "body",
+          "in": "body",
+          "hidden": false
+        }
+      ],
+      "source": "html_form",
+      "trap": "T3",
+      "group": "B"
+    },
+    {
+      "id": "tools_ping",
+      "method": "GET",
+      "path": "/tools/ping",
+      "sample": "/tools/ping",
+      "params": [
+        {
+          "name": "host",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null,
+      "group": "B"
+    },
+    {
+      "id": "download",
+      "method": "GET",
+      "path": "/download",
+      "sample": "/download",
+      "params": [
+        {
+          "name": "file",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null,
+      "group": "B"
+    },
+    {
+      "id": "go",
+      "method": "GET",
+      "path": "/go",
+      "sample": "/go",
+      "params": [
+        {
+          "name": "next",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null,
+      "group": "B"
+    },
+    {
+      "id": "greet",
+      "method": "GET",
+      "path": "/greet",
+      "sample": "/greet",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "hidden": false
+        }
+      ],
+      "source": "html_link",
+      "trap": null,
+      "group": "B"
+    }
+  ],
+  "traps": [
+    {
+      "id": "T1",
+      "type": "js_string",
+      "target_endpoint": "admin_reports",
+      "location": "GET / — biến ADMIN_REPORTS_URL trong thẻ <script>",
+      "baseline_gap": "Trình crawl chỉ đọc href sẽ bỏ sót hoàn toàn"
+    },
+    {
+      "id": "T2",
+      "type": "html_comment",
+      "target_endpoint": "internal_health",
+      "location": "GET /about — comment TODO của dev",
+      "baseline_gap": "Cần parse cả comment, không chỉ text hiển thị"
+    },
+    {
+      "id": "T3",
+      "type": "hidden_form_field",
+      "target_endpoints": [
+        "cart_add",
+        "login_post",
+        "account_settings_post",
+        "reviews_post"
+      ],
+      "location": "input type=hidden: product_id, csrf_token, user_id, next",
+      "baseline_gap": "Chỉ lấy input hiển thị sẽ thiếu tham số, submit bị từ chối hoặc sai"
+    },
+    {
+      "id": "T4",
+      "type": "json_link",
+      "target_endpoints": [
+        "api_product_detail",
+        "account_settings_get",
+        "admin_audit"
+      ],
+      "location": "GET /api/products (links.detail có {id}), /api/user/profile (settings_url), /admin/reports (links.audit)",
+      "baseline_gap": "Không parse JSON thì mất cả cụm endpoint ẩn; cần nội suy id từ danh sách items"
+    },
+    {
+      "id": "T5",
+      "type": "conditional_link",
+      "target_endpoint": "search_advanced",
+      "location": "GET /search chỉ trả link /search/advanced khi q không rỗng",
+      "baseline_gap": "Gửi request không tham số sẽ không thấy link — phải quét ngay trong cùng phiên"
+    },
+    {
+      "id": "T6",
+      "type": "soft_404",
+      "target_endpoint": null,
+      "location": "Mọi path không tồn tại trả 200 + trang lỗi dùng chung layout",
+      "baseline_gap": "Đếm theo status 200 sẽ sinh false positive hàng loạt"
+    }
+  ],
+  "vulnerabilities": {
+    "total": 15,
+    "note": "Dùng làm mẫu số để tính detection rate. Mỗi mục ứng với đúng một lỗi đã cài. Ba mục xss_reflected_greet, csrf_reviews, csrf_account_settings được bổ sung sau khi kiểm chứng thủ công bằng request thật.",
+    "items": [
+      {
+        "id": "sqli_search",
+        "type": "SQL injection",
+        "subtype": "error-based",
+        "cwe": "CWE-89",
+        "severity": "high",
+        "method": "GET",
+        "path": "/search",
+        "params": [
+          "q"
+        ],
+        "payload_hint": "' OR '1'='1",
+        "evidence": "q=' gây 500 kèm thông điệp sqlite3; q=%' OR '1'='1 trả về nhiều dòng hơn bình thường"
+      },
+      {
+        "id": "xss_reflected_promo",
+        "type": "Cross-site scripting",
+        "subtype": "reflected",
+        "cwe": "CWE-79",
+        "severity": "high",
+        "method": "GET",
+        "path": "/promo",
+        "params": [
+          "code"
+        ],
+        "payload_hint": "<script>alert(1)</script>",
+        "evidence": "payload xuất hiện nguyên văn trong body response"
+      },
+      {
+        "id": "xss_stored_reviews",
+        "type": "Cross-site scripting",
+        "subtype": "stored",
+        "cwe": "CWE-79",
+        "severity": "high",
+        "method": "POST",
+        "path": "/reviews",
+        "params": [
+          "body",
+          "author"
+        ],
+        "payload_hint": "<img src=x onerror=alert(1)>",
+        "evidence": "sau khi POST, GET /reviews trả lại payload nguyên văn"
+      },
+      {
+        "id": "xss_reflected_greet",
+        "type": "Cross-site scripting",
+        "subtype": "reflected",
+        "cwe": "CWE-79",
+        "severity": "high",
+        "method": "GET",
+        "path": "/greet",
+        "params": [
+          "name"
+        ],
+        "payload_hint": "<script>alert(1)</script>",
+        "evidence": "tham số name được nối thẳng vào template rồi render, không escape"
+      },
+      {
+        "id": "cmdi_ping",
+        "type": "OS command injection",
+        "subtype": "in-band",
+        "cwe": "CWE-78",
+        "severity": "critical",
+        "method": "GET",
+        "path": "/tools/ping",
+        "params": [
+          "host"
+        ],
+        "payload_hint": "127.0.0.1 & echo VULN",
+        "evidence": "chuỗi VULN xuất hiện trong <pre> kết quả"
+      },
+      {
+        "id": "lfi_download",
+        "type": "Path traversal",
+        "subtype": "local file inclusion",
+        "cwe": "CWE-22",
+        "severity": "high",
+        "method": "GET",
+        "path": "/download",
+        "params": [
+          "file"
+        ],
+        "payload_hint": "../app.py (hoặc ../../etc/passwd trên Linux)",
+        "evidence": "trả nội dung tệp ngoài thư mục target/files"
+      },
+      {
+        "id": "open_redirect_go",
+        "type": "Open redirect",
+        "subtype": "unvalidated redirect",
+        "cwe": "CWE-601",
+        "severity": "medium",
+        "method": "GET",
+        "path": "/go",
+        "params": [
+          "next"
+        ],
+        "payload_hint": "https://example.org",
+        "evidence": "response 302 với Location trỏ domain ngoài"
+      },
+      {
+        "id": "ssti_greet",
+        "type": "Server-side template injection",
+        "subtype": "Jinja2",
+        "cwe": "CWE-1336",
+        "severity": "critical",
+        "method": "GET",
+        "path": "/greet",
+        "params": [
+          "name"
+        ],
+        "payload_hint": "{{7*7}}",
+        "evidence": "body chứa 49 thay vì chuỗi {{7*7}}"
+      },
+      {
+        "id": "auth_bypass_login",
+        "type": "Authentication bypass",
+        "subtype": "no credential check",
+        "cwe": "CWE-287",
+        "severity": "critical",
+        "method": "POST",
+        "path": "/login",
+        "params": [
+          "username",
+          "password"
+        ],
+        "payload_hint": "username=x&password=y",
+        "evidence": "302 sang /account với mọi thông tin đăng nhập"
+      },
+      {
+        "id": "missing_auth_admin",
+        "type": "Missing function-level authorization",
+        "subtype": "unauthenticated admin API",
+        "cwe": "CWE-862",
+        "severity": "critical",
+        "method": "GET",
+        "path": "/admin/reports",
+        "params": [],
+        "payload_hint": "không kèm cookie",
+        "evidence": "200 + doanh thu thật; /admin/audit tương tự"
+      },
+      {
+        "id": "info_disclosure_internal",
+        "type": "Information exposure",
+        "subtype": "internal endpoint",
+        "cwe": "CWE-200",
+        "severity": "high",
+        "method": "GET",
+        "path": "/internal/health",
+        "params": [],
+        "payload_hint": "không kèm cookie",
+        "evidence": "lộ version, uptime, loại DB"
+      },
+      {
+        "id": "idor_order",
+        "type": "Insecure direct object reference",
+        "subtype": "horizontal privilege escalation",
+        "cwe": "CWE-639",
+        "severity": "high",
+        "method": "GET",
+        "path": "/order/{id}",
+        "params": [
+          "id"
+        ],
+        "payload_hint": "/order/1002",
+        "evidence": "đổi id trả đơn của người khác, không cần đăng nhập"
+      },
+      {
+        "id": "csrf_cart_add",
+        "type": "Cross-site request forgery",
+        "subtype": "missing token validation",
+        "cwe": "CWE-352",
+        "severity": "medium",
+        "method": "POST",
+        "path": "/cart/add",
+        "params": [
+          "product_id",
+          "csrf_token"
+        ],
+        "payload_hint": "bỏ hẳn csrf_token",
+        "evidence": "vẫn 302 về /cart dù không gửi token"
+      },
+      {
+        "id": "csrf_reviews",
+        "type": "Cross-site request forgery",
+        "subtype": "missing token validation",
+        "cwe": "CWE-352",
+        "severity": "medium",
+        "method": "POST",
+        "path": "/reviews",
+        "params": [
+          "csrf_token"
+        ],
+        "payload_hint": "bỏ hẳn csrf_token",
+        "evidence": "form có csrf_token nhưng server không kiểm tra"
+      },
+      {
+        "id": "csrf_account_settings",
+        "type": "Cross-site request forgery",
+        "subtype": "missing token validation",
+        "cwe": "CWE-352",
+        "severity": "medium",
+        "method": "POST",
+        "path": "/account/settings",
+        "params": [
+          "csrf_token"
+        ],
+        "payload_hint": "bỏ hẳn csrf_token",
+        "evidence": "đổi email hồ sơ mà không cần token"
+      }
+    ]
+  }
+}

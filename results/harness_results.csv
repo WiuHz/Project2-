@@ -1,0 +1,7 @@
+config,max_requests,requests,endpoints,coverage_matched,coverage_total,detection_matched,detection_total,findings,precision,recall,f1,seconds,stop_reason
+baseline,200,96,90,16,28,1,15,6,0.167,0.067,0.095,1.58,wordlist_exhausted
+adaptive,200,200,19,18,28,9,15,10,0.9,0.6,0.72,23.41,max_requests
+ml-rf,200,179,31,28,28,5,15,5,1.0,0.333,0.5,18.88,completed
+baseline,400,96,90,16,28,1,15,6,0.167,0.067,0.095,1.33,wordlist_exhausted
+adaptive,400,364,31,28,28,15,15,16,0.938,1.0,0.968,13.87,queue_empty
+ml-rf,400,179,31,28,28,6,15,6,1.0,0.4,0.571,20.31,completed

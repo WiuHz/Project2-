@@ -1,0 +1,19 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.4, ranksep=0.35, pad=0.3, label="Hình 2. Lưu đồ vòng lặp quét thích ứng", labelloc=b, fontsize=15];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+  start [label="Bắt đầu: đưa \"/\" vào hàng đợi\n+ ghi nhớ trang 404 giả", shape=oval, fillcolor="#c8e6c9"];
+  cond  [label="Hàng đợi còn URL\nvà chưa quá giới hạn?", shape=diamond, fillcolor="#fff9c4"];
+  pop   [label="Lấy URL ưu tiên cao nhất, gửi request"];
+  s404  [label="Là trang 404 giả?", shape=diamond, fillcolor="#fff9c4"];
+  save  [label="Lưu endpoint"];
+  parse [label="Phân tích response:\nlink, form, comment, JS, JSON"];
+  add   [label="URL mới chưa có → thêm vào hàng đợi"];
+  end   [label="In kết quả", shape=oval, fillcolor="#ffcdd2"];
+  start -> cond;
+  cond -> pop [label=" Có"]; cond -> end [label=" Không"];
+  pop -> s404;
+  s404 -> cond [label=" Có (bỏ qua)"];
+  s404 -> save [label=" Không"];
+  save -> parse -> add -> cond;
+}

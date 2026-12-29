@@ -1,0 +1,11 @@
+# Môi trường ảo và cache Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cơ sở dữ liệu tạo lúc chạy target (tự khởi tạo khi chạy target/app.py)
+target/minishop.db
+
+# Log tạm
+*.log

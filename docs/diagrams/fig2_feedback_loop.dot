@@ -1,0 +1,12 @@
+digraph G {
+  graph [fontname="DejaVu Sans", layout=circo, pad=0.4, label="Hình 2. Vòng lặp phản hồi (Feedback Loop) và thành phần đảm nhiệm", labelloc=b, fontsize=16];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fontsize=13, width=3.2, margin="0.2,0.12"];
+  edge  [fontname="DejaVu Sans", fontsize=11, penwidth=2, color="#555555"];
+  s1 [label="① GỬI PROBE\nState Queue → HTTP Client", fillcolor="#c8e6c9"];
+  s2 [label="② NHẬN RESPONSE\nstatus · header · body\nSoft-404 Calibrator lọc trang giả", fillcolor="#bbdefb"];
+  s3 [label="③ PHÂN TÍCH\nHTML / JS / JSON / Text Parser\n→ link, form, tham số ẩn, id", fillcolor="#e1bee7"];
+  s4 [label="④ QUYẾT ĐỊNH PROBE TIẾP THEO\nProbe Generator → Deduplicator\n→ Priority Scorer → State Queue", fillcolor="#ffe0b2"];
+  s1 -> s2 -> s3 -> s4 -> s1;
+  kb [label="Knowledge Base", shape=cylinder, fillcolor="#eceff1", width=1.8];
+  s3 -> kb [style=dashed, penwidth=1]; kb -> s4 [style=dashed, penwidth=1];
+}

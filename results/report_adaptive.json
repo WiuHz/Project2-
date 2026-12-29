@@ -1,0 +1,696 @@
+{
+  "summary": {
+    "target": "http://127.0.0.1:5055",
+    "mode": "adaptive",
+    "started_at": "2026-12-23T23:10:21",
+    "duration_s": 28.202,
+    "request_count": 364,
+    "endpoint_count": 31,
+    "finding_count": 16,
+    "by_severity": {
+      "high": 8,
+      "medium": 7,
+      "low": 1
+    },
+    "stop_reason": "queue_empty"
+  },
+  "notes": [
+    "Giới hạn: 400 request (240 khám phá / 160 kiểm chứng)",
+    "Chế độ adaptive: đọc response để sinh request tiếp theo, hiệu chỉnh soft-404 trước khi đếm endpoint",
+    "Đã hiệu chỉnh soft-404 bằng 1 request dò path ngẫu nhiên"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:5055/",
+      "method": "GET",
+      "source": "seed",
+      "depth": 0,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Trang chủ — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/tools/ping",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Kiểm tra kết nối — MiniShop",
+      "params": [
+        {
+          "name": "host",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/download",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Tài liệu — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/admin/reports",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "application/json",
+      "title": "",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/products",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Sản phẩm — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/search",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Tìm kiếm — MiniShop",
+      "params": [
+        {
+          "name": "q",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/reviews",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Đánh giá — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/reviews",
+      "method": "POST",
+      "source": "form",
+      "depth": 1,
+      "status": 200,
+      "content_type": "",
+      "title": "",
+      "params": [],
+      "form_fields": [
+        "csrf_token",
+        "author",
+        "body"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5055/cart",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Giỏ hàng — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/account",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Tài khoản — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/about",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Giới thiệu — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/promo",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Khuyến mãi — MiniShop",
+      "params": [
+        {
+          "name": "code",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/greet",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Lời chào — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/go",
+      "method": "GET",
+      "source": "link",
+      "depth": 1,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Chuyển hướng — MiniShop",
+      "params": [
+        {
+          "name": "next",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/download?file=huong_dan.txt",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "text/plain",
+      "title": "",
+      "params": [
+        {
+          "name": "file",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/admin/audit",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "application/json",
+      "title": "",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/api/products",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "application/json",
+      "title": "",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/login",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Đăng nhập — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/login",
+      "method": "POST",
+      "source": "form",
+      "depth": 2,
+      "status": 200,
+      "content_type": "",
+      "title": "",
+      "params": [],
+      "form_fields": [
+        "next",
+        "username",
+        "password"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5055/api/user/profile",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "application/json",
+      "title": "",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/internal/health",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "application/json",
+      "title": "",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/product/1",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Bàn phím cơ — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/cart/add",
+      "method": "POST",
+      "source": "form",
+      "depth": 2,
+      "status": 200,
+      "content_type": "",
+      "title": "",
+      "params": [],
+      "form_fields": [
+        "product_id",
+        "csrf_token",
+        "qty"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5055/search/advanced?scope=all",
+      "method": "GET",
+      "source": "form",
+      "depth": 2,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Tìm kiếm nâng cao — MiniShop",
+      "params": [
+        {
+          "name": "scope",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/search/advanced",
+      "method": "GET",
+      "source": "form",
+      "depth": 2,
+      "status": 200,
+      "content_type": "",
+      "title": "",
+      "params": [
+        {
+          "name": "scope",
+          "in": "query"
+        },
+        {
+          "name": "price_max",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/greet?name=Minh",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Lời chào — MiniShop",
+      "params": [
+        {
+          "name": "name",
+          "in": "query"
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/orders",
+      "method": "GET",
+      "source": "link",
+      "depth": 2,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Đơn hàng — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/api/product/1",
+      "method": "GET",
+      "source": "link",
+      "depth": 3,
+      "status": 200,
+      "content_type": "application/json",
+      "title": "",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/order/1001",
+      "method": "GET",
+      "source": "link",
+      "depth": 3,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Đơn hàng #1001 — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/account/settings",
+      "method": "GET",
+      "source": "link",
+      "depth": 3,
+      "status": 200,
+      "content_type": "text/html",
+      "title": "Thiết lập tài khoản — MiniShop",
+      "params": [],
+      "form_fields": []
+    },
+    {
+      "url": "http://127.0.0.1:5055/account/settings",
+      "method": "POST",
+      "source": "form",
+      "depth": 3,
+      "status": 200,
+      "content_type": "",
+      "title": "",
+      "params": [],
+      "form_fields": [
+        "user_id",
+        "csrf_token",
+        "email"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "vuln_type": "Path traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/download?file=huong_dan.txt",
+      "parameter": "file",
+      "payload": "../app.py",
+      "technique": "path_traversal",
+      "evidence": "Đọc được nội dung ngoài thư mục cho phép (tìm thấy dấu hiệu 'import ' trong response)",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/download?file=huong_dan.txt [query: file=../app.py]",
+      "response_excerpt": "\"\"\"MiniShop — web target cho thực nghiệm Adaptive Scanning và DAST. Target được cài lỗ hổng CÓ CHỦ Ý, chia làm hai họ: A. Design / configuration weakness (đo năng lực KHÁM PHÁ) T1 js_string GET / → /admin/reports chỉ nằm trong <script> T2 html_comment GET /about → /internal/health chỉ nằm trong comment T3 hidden_form_field POST /cart/add, /login, /account/settings T4 json_link GET /api/products, /",
+      "risk_score": 0.69,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "Cross-site scripting",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/greet?name=Minh",
+      "parameter": "name",
+      "payload": "<script>alert(1)</script>",
+      "technique": "reflected",
+      "evidence": "Payload phản chiếu nguyên văn trong ngữ cảnh thẻ HTML (không escape) — trình duyệt sẽ thực thi",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/greet?name=Minh [query: name=<script>alert(1)</script>]",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Lời chào — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a href=\"",
+      "risk_score": 0.586,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "Server-side template injection",
+      "cwe": "CWE-1336",
+      "severity": "high",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/greet?name=Minh",
+      "parameter": "name",
+      "payload": "{{7*7}}",
+      "technique": "ssti",
+      "evidence": "Template engine đã đánh giá payload: chuỗi '{{7*7}}' biến thành '49' trong response",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/greet?name=Minh [query: name={{7*7}}]",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Lời chào — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a href=\"",
+      "risk_score": 0.897,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "Authentication bypass",
+      "cwe": "CWE-287",
+      "severity": "high",
+      "method": "POST",
+      "url": "http://127.0.0.1:5055/login",
+      "parameter": "username, password",
+      "payload": "username=khong-ton-tai&password=sai-mat-khau",
+      "technique": "weak-authentication",
+      "evidence": "Đăng nhập bằng thông tin sai vẫn được chuyển hướng tới /account",
+      "confidence": "high",
+      "request_excerpt": "POST http://127.0.0.1:5055/login (sai thông tin đăng nhập)",
+      "response_excerpt": "302 → /account",
+      "risk_score": 0.793,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "Cross-site scripting",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/promo",
+      "parameter": "code",
+      "payload": "<script>alert(1)</script>",
+      "technique": "reflected",
+      "evidence": "Payload phản chiếu nguyên văn trong ngữ cảnh thẻ HTML (không escape) — trình duyệt sẽ thực thi",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/promo [query: code=<script>alert(1)</script>]",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Khuyến mãi — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a href",
+      "risk_score": 0.586,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "Cross-site scripting",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "method": "POST",
+      "url": "http://127.0.0.1:5055/reviews",
+      "parameter": "author",
+      "payload": "<img src=x onerror=alert(1)>",
+      "technique": "stored",
+      "evidence": "Payload gửi qua form được lưu và render lại nguyên văn trong ngữ cảnh thẻ HTML",
+      "confidence": "high",
+      "request_excerpt": "POST http://127.0.0.1:5055/reviews [body: author=<img src=x onerror=alert(1)>]",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Đánh giá — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a href=\"",
+      "risk_score": 0.586,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "SQL injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/search",
+      "parameter": "q",
+      "payload": "'",
+      "technique": "error-based",
+      "evidence": "Response chứa chữ ký lỗi cơ sở dữ liệu: 'unrecognized token' (status 500)",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/search [query: q=']",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Lỗi truy vấn — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a hr",
+      "risk_score": 0.897,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "OS command injection",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/tools/ping",
+      "parameter": "host",
+      "payload": "127.0.0.1 & echo VULN_MARKER",
+      "technique": "command_injection",
+      "evidence": "Lệnh phụ được thực thi, marker 'VULN_MARKER' xuất hiện trong output trong khi phần lệnh không bị phản chiếu lại",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/tools/ping [query: host=127.0.0.1 & echo VULN_MARKER]",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Kết quả — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a href=\"/",
+      "risk_score": 1.0,
+      "risk_level": "High"
+    },
+    {
+      "vuln_type": "Cross-site request forgery",
+      "cwe": "CWE-352",
+      "severity": "medium",
+      "method": "POST",
+      "url": "http://127.0.0.1:5055/account/settings",
+      "parameter": "csrf_token",
+      "payload": "bỏ hẳn token khỏi body",
+      "technique": "missing-token-validation",
+      "evidence": "Form có trường token nhưng server vẫn xử lý khi thiếu (status 302)",
+      "confidence": "medium",
+      "request_excerpt": "POST http://127.0.0.1:5055/account/settings (không có csrf_token)",
+      "response_excerpt": "<!doctype html> <html lang=en> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redirected automatically to the target URL: <a href=\"/account/settings\">/account/settings</a>. If not, click the link.",
+      "risk_score": 0.08,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Missing function-level authorization",
+      "cwe": "CWE-862",
+      "severity": "medium",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/admin/audit",
+      "parameter": "",
+      "payload": "request không kèm cookie/session",
+      "technique": "missing-authorization",
+      "evidence": "Trả 200 kèm dữ liệu thật dù không xác thực (đường dẫn thuộc nhóm bảo vệ: /admin)",
+      "confidence": "medium",
+      "request_excerpt": "GET http://127.0.0.1:5055/admin/audit (fresh session)",
+      "response_excerpt": "{\"events\":[{\"action\":\"login\",\"actor\":\"admin\",\"id\":1},{\"action\":\"export_report\",\"actor\":\"admin\",\"id\":2}],\"links\":{\"reports\":\"/admin/reports\"}}",
+      "risk_score": 0.322,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Missing function-level authorization",
+      "cwe": "CWE-862",
+      "severity": "medium",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/admin/reports",
+      "parameter": "",
+      "payload": "request không kèm cookie/session",
+      "technique": "missing-authorization",
+      "evidence": "Trả 200 kèm dữ liệu thật dù không xác thực (đường dẫn thuộc nhóm bảo vệ: /admin)",
+      "confidence": "medium",
+      "request_excerpt": "GET http://127.0.0.1:5055/admin/reports (fresh session)",
+      "response_excerpt": "{\"generated_at\":\"2026-10-26T09:00:00\",\"links\":{\"audit\":\"/admin/audit\"},\"revenue\":125000000}",
+      "risk_score": 0.322,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Cross-site request forgery",
+      "cwe": "CWE-352",
+      "severity": "medium",
+      "method": "POST",
+      "url": "http://127.0.0.1:5055/cart/add",
+      "parameter": "csrf_token",
+      "payload": "bỏ hẳn token khỏi body",
+      "technique": "missing-token-validation",
+      "evidence": "Form có trường token nhưng server vẫn xử lý khi thiếu (status 302)",
+      "confidence": "medium",
+      "request_excerpt": "POST http://127.0.0.1:5055/cart/add (không có csrf_token)",
+      "response_excerpt": "<!doctype html> <html lang=en> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redirected automatically to the target URL: <a href=\"/cart\">/cart</a>. If not, click the link.",
+      "risk_score": 0.08,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Open redirect",
+      "cwe": "CWE-601",
+      "severity": "medium",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/go",
+      "parameter": "next",
+      "payload": "https://example.org/redirected",
+      "technique": "open_redirect",
+      "evidence": "Server redirect sang domain ngoài: https://example.org/redirected",
+      "confidence": "high",
+      "request_excerpt": "GET http://127.0.0.1:5055/go [query: next=https://example.org/redirected]",
+      "response_excerpt": "<!doctype html> <html lang=en> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redirected automatically to the target URL: <a href=\"https://example.org/redirected\">https://example.org/redirected</a>. If not, click the link.",
+      "risk_score": 0.172,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Insecure direct object reference",
+      "cwe": "CWE-639",
+      "severity": "medium",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/order/1001",
+      "parameter": "id",
+      "payload": "1001 → 1002",
+      "technique": "idor",
+      "evidence": "Đổi id từ 1001 sang 1002 vẫn trả dữ liệu của bản ghi khác, không cần xác thực",
+      "confidence": "medium",
+      "request_excerpt": "GET http://127.0.0.1:5055/order/1002 (fresh session)",
+      "response_excerpt": "<!doctype html> <html lang=\"vi\"> <head><meta charset=\"utf-8\"><title>Đơn hàng #1002 — MiniShop</title></head> <body> <nav> <a href=\"/\">Trang chủ</a> | <a href=\"/products\">Sản phẩm</a> | <a href=\"/search\">Tìm kiếm</a> | <a href=\"/reviews\">Đánh giá</a> | <a href=\"/cart\">Giỏ hàng</a> | <a href=\"/account\">Tài khoản</a> | <a href=\"/about\">Giới thiệu</a> </nav> <nav> <a href=\"/promo\">Khuyến mãi</a> | <a ",
+      "risk_score": 0.161,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Cross-site request forgery",
+      "cwe": "CWE-352",
+      "severity": "medium",
+      "method": "POST",
+      "url": "http://127.0.0.1:5055/reviews",
+      "parameter": "csrf_token",
+      "payload": "bỏ hẳn token khỏi body",
+      "technique": "missing-token-validation",
+      "evidence": "Form có trường token nhưng server vẫn xử lý khi thiếu (status 302)",
+      "confidence": "medium",
+      "request_excerpt": "POST http://127.0.0.1:5055/reviews (không có csrf_token)",
+      "response_excerpt": "<!doctype html> <html lang=en> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redirected automatically to the target URL: <a href=\"/reviews\">/reviews</a>. If not, click the link.",
+      "risk_score": 0.08,
+      "risk_level": "Medium"
+    },
+    {
+      "vuln_type": "Information exposure",
+      "cwe": "CWE-200",
+      "severity": "low",
+      "method": "GET",
+      "url": "http://127.0.0.1:5055/internal/health",
+      "parameter": "",
+      "payload": "request không kèm cookie/session",
+      "technique": "missing-authorization",
+      "evidence": "Trả 200 kèm dữ liệu thật dù không xác thực (đường dẫn thuộc nhóm bảo vệ: /internal)",
+      "confidence": "medium",
+      "request_excerpt": "GET http://127.0.0.1:5055/internal/health (fresh session)",
+      "response_excerpt": "{\"db\":\"sqlite\",\"status\":\"ok\",\"uptime_s\":3600,\"version\":\"1.4.2\"}",
+      "risk_score": 0.0,
+      "risk_level": "Low"
+    }
+  ],
+  "metrics": {
+    "coverage": {
+      "total": 28,
+      "matched": 28,
+      "found": 31,
+      "missing": []
+    },
+    "detection": {
+      "total": 15,
+      "matched": 15,
+      "missing": []
+    }
+  }
+}

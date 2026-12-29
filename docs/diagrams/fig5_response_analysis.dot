@@ -1,0 +1,19 @@
+digraph G {
+  graph [fontname="DejaVu Sans", rankdir=LR, pad=0.3, nodesep=0.3, ranksep=0.6, label="Hình 5. Luồng phân tích phản hồi (Response Analysis)", labelloc=b, fontsize=16];
+  node  [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#ffffff", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+  resp [label="ResponseRecord\n(status, headers, body)", fillcolor="#bbdefb"];
+  st   [label="Status analyzer\n2xx: hợp lệ · 3xx: redirect\n401/403: tồn tại, bị chặn\n404/soft-404: loại · 429/5xx: báo rate"];
+  hd   [label="Header analyzer\nLocation, Link, Refresh,\nSet-Cookie, Server, X-Powered-By"];
+  ct   [label="Content-Type?", shape=diamond, fillcolor="#fff9c4"];
+  html [label="HTML Parser (BeautifulSoup)\na/link/script/iframe/form\ninput hidden · comment · meta refresh"];
+  js   [label="JS Parser\nregex chuỗi \"/path\"\nfetch(), axios, url:"];
+  json [label="JSON Parser\nduyệt đệ quy · *_url, links\ntemplate {id} · danh sách id"];
+  txt  [label="Text Parser\nrobots.txt (Disallow/Allow/Sitemap)"];
+  out  [label="AnalysisResult\ncandidates · forms · params\nids · tech hints", fillcolor="#c8e6c9"];
+  resp -> st; resp -> hd; resp -> ct;
+  ct -> html [label="text/html"]; ct -> json [label="application/json"];
+  ct -> js [label="javascript"]; ct -> txt [label="text/plain"];
+  html -> js [label="<script> inline", style=dashed];
+  st -> out; hd -> out; html -> out; js -> out; json -> out; txt -> out;
+}
